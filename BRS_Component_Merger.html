@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Brickadia BRS Components Merger</title>
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <style>
+        :root {
+            --bg: #071028;
+            --card: #08142b;
+            --muted: #9aa4b2;
+            --accent: #7dd3fc;
+            --accent-2: #60a5fa;
+            --glass: rgba(255, 255, 255, 0.03);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(900px 360px at 10% 10%, rgba(96, 165, 250, 0.06), transparent 12%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 180px),
+                var(--bg);
+            color: #e6eef6;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 980px;
+        }
+
+        header {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #022;
+            font-size: 22px;
+            box-shadow: 0 8px 26px rgba(2, 6, 23, 0.7);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 0.2px;
+        }
+
+        p.lead {
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.02));
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 14px 40px rgba(2, 6, 23, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .drop {
+            border-radius: 14px;
+            padding: 18px;
+            background: var(--glass);
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .drop:hover {
+            border-color: rgba(125, 211, 252, 0.25)
+        }
+
+        label.small {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            display: block
+        }
+
+        .fileinfo {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .badge {
+            font-size: 13px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #b8c0cc
+        }
+
+        .file-name {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 14px;
+            color: #dbeafe
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        button.primary {
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            color: #022;
+            border: 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 8px 22px rgba(59, 130, 246, 0.18);
+            font-size: 14px;
+        }
+
+        button.success {
+            background: linear-gradient(180deg, #34d399, #22c55e);
+            color: #032;
+            border: 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 800;
+            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.22);
+            font-size: 14px;
+        }
+
+        button.ghost {
+            background: transparent;
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 12px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        /* White select with black text for readability */
+        select {
+            background: #fff;
+            color: #111;
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            font-size: 14px;
+            min-width: 260px;
+        }
+
+        option {
+            color: #111;
+        }
+
+        .log {
+            margin-top: 16px;
+            background: rgba(2, 6, 23, 0.7);
+            padding: 14px;
+            border-radius: 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+            color: #b8c0cc;
+            max-height: 240px;
+            overflow: auto;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .footer a {
+            color: #a5b4fc;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(165, 180, 252, .4);
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width:960px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">BRS</div>
+            <div>
+                <h1>Brickadia BRS Components Merger</h1>
+                <p class="lead">Copy components from a source .brs into a target .brs. 100% in-browser.</p>
+            </div>
+        </header>
+
+        <div class="card">
+            <div class="grid">
+                <div>
+                    <label class="small">Source file (A) — contains components to extract</label>
+                    <div class="drop" id="dropA">
+                        <input id="fileA" type="file" accept=".brs" style="display:none">
+                        <div class="fileinfo">
+                            <div class="badge">A</div>
+                            <div>
+                                <div id="nameA" class="file-name">No file selected</div>
+                                <div id="metaA" style="font-size:12px;color:var(--muted)">Drop or click to choose a .brs
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top:10px"><button class="ghost" id="btnChooseA">Choose file A</button></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="small">Target file (B) — will receive the components</label>
+                    <div class="drop" id="dropB">
+                        <input id="fileB" type="file" accept=".brs" style="display:none">
+                        <div class="fileinfo">
+                            <div class="badge">B</div>
+                            <div>
+                                <div id="nameB" class="file-name">No file selected</div>
+                                <div id="metaB" style="font-size:12px;color:var(--muted)">Drop or click to choose a .brs
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top:10px"><button class="ghost" id="btnChooseB">Choose file B</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:16px;align-items:center;margin-top:22px;flex-wrap:wrap">
+                <div style="min-width:300px;">
+                    <label class="small">Target brick (select after loading B)</label>
+                    <div><select id="targetSelect" disabled>
+                            <option>— none —</option>
+                        </select></div>
+                </div>
+
+                <div style="flex:1"></div>
+
+                <div class="controls">
+                    <button id="createMicroBtn" class="success">Create default microbrick → B</button>
+                    <button id="mergeBtn" class="primary" disabled>Merge components → target</button>
+                    <button id="downloadBtn" class="ghost" disabled>Download merged .brs</button>
+                </div>
+            </div>
+
+            <div class="log" id="log">Status: ready</div>
+            <div class="footer">powered by <a href="https://github.com/brickadia-community/brs-js" target="_blank"
+                    rel="noopener">brs-js</a></div>
+        </div>
+    </div>
+
+    <!-- brs-js bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/brs-js/dist/dist.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        const logEl = $('log');
+        function log(s) { const d = document.createElement('div'); d.textContent = s; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; }
+
+        const fileAInput = $('fileA'), fileBInput = $('fileB');
+        const btnChooseA = $('btnChooseA'), btnChooseB = $('btnChooseB');
+        const nameA = $('nameA'), nameB = $('nameB'), metaA = $('metaA'), metaB = $('metaB');
+        const mergeBtn = $('mergeBtn'), downloadBtn = $('downloadBtn'), createMicroBtn = $('createMicroBtn');
+        const targetSelect = $('targetSelect');
+        const dropA = $('dropA'), dropB = $('dropB');
+
+        let saveA = null, saveB = null, merged = null, targetIndex = 0;
+
+        const AUTO_CREATE_TEMPLATE = {
+            "version": 14,
+            "game_version": 11795,
+            "map": "Plate",
+            "description": "",
+            "author": { "id": "00000000-0000-0000-0000-000000000000", "name": "Unknown" },
+            "host": { "name": "Unknown", "id": "00000000-0000-0000-0000-000000000000" },
+            "mods": [],
+            "brick_assets": ["PB_DefaultMicroBrick"],
+            "colors": [
+                [255, 255, 255, 255], [184, 184, 184, 255], [136, 136, 136, 255], [114, 114, 114, 255], [90, 90, 90, 255], [57, 57, 57, 255],
+                [35, 35, 35, 255], [24, 24, 24, 255], [17, 17, 17, 255], [6, 6, 6, 255], [2, 2, 2, 255], [0, 0, 0, 255], [87, 5, 9, 255], [235, 6, 6, 255],
+                [255, 29, 3, 255], [246, 73, 6, 255], [235, 157, 6, 255], [61, 164, 4, 255], [9, 139, 5, 255], [3, 16, 255, 255], [12, 244, 255, 255],
+                [163, 35, 85, 255], [48, 8, 72, 255], [14, 6, 49, 255], [41, 25, 25, 255], [96, 71, 73, 255], [181, 131, 134, 255], [45, 44, 27, 255],
+                [114, 109, 65, 255], [144, 139, 100, 255], [27, 45, 28, 255], [65, 114, 68, 255], [100, 144, 103, 255], [30, 39, 41, 255], [71, 92, 96, 255],
+                [131, 171, 181, 255], [23, 5, 2, 255], [90, 16, 5, 255], [77, 20, 1, 255], [77, 30, 7, 255], [144, 60, 18, 255], [166, 104, 62, 255],
+                [255, 159, 78, 255], [255, 121, 78, 255], [50, 20, 13, 255], [21, 12, 3, 255], [51, 33, 13, 255], [194, 163, 58, 255], [19, 2, 1, 255],
+                [73, 4, 1, 255], [190, 23, 18, 255], [190, 59, 53, 255], [255, 149, 156, 255], [255, 79, 38, 255], [255, 41, 2, 255], [171, 54, 27, 255],
+                [109, 64, 5, 255], [171, 99, 8, 255], [255, 146, 11, 255], [255, 175, 47, 255], [22, 37, 1, 255], [67, 80, 12, 255], [122, 144, 30, 255],
+                [101, 255, 81, 255], [13, 204, 47, 255], [0, 77, 0, 255], [11, 54, 11, 255], [5, 30, 3, 255], [5, 18, 5, 255], [8, 43, 27, 255], [9, 96, 53, 255],
+                [8, 146, 66, 255], [5, 13, 17, 255], [11, 30, 44, 255], [1, 34, 64, 255], [80, 38, 122, 255], [8, 118, 200, 255], [5, 152, 171, 255],
+                [80, 147, 163, 255], [134, 250, 255, 255], [86, 119, 242, 255], [37, 55, 235, 255], [12, 25, 156, 255], [1, 4, 44, 255], [8, 0, 30, 255],
+                [18, 0, 57, 255], [56, 19, 100, 255], [141, 45, 255, 255], [255, 93, 255, 255], [253, 149, 255, 255], [255, 58, 116, 255], [91, 18, 55, 255],
+                [255, 24, 255, 255], [255, 0, 55, 255], [127, 0, 29, 255], [55, 0, 55, 255]
+            ],
+            "materials": ["BMC_Hidden", "BMC_Ghost", "BMC_Ghost_Fail", "BMC_Plastic", "BMC_Glass", "BMC_TranslucentPlastic", "BMC_Glow", "BMC_Metallic", "BMC_Hologram"],
+            "brick_owners": [{ "id": "00000000-0000-0000-0000-000000000000", "name": "Unknown", "display_name": "Unknown", "bricks": 1 }],
+            "physical_materials": ["BPMC_Default"],
+            "preview": [],
+            "bricks": [
+                {
+                    "asset_name_index": 0,
+                    "size": [1, 1, 1],
+                    "position": [4349, 4279, 889],
+                    "direction": 4,
+                    "rotation": 0,
+                    "collision": { "player": true, "weapon": true, "interaction": true, "tool": true, "physics": true },
+                    "visibility": true,
+                    "material_index": 3,
+                    "physical_index": 0,
+                    "material_intensity": 5,
+                    "color": 0,
+                    "owner_index": 0,
+                    "components": {}
+                }
+            ],
+            "brick_count": 1,
+            "save_time": [0, 0, 0, 0, 0, 0, 0, 0],
+            "components": {},
+            "wires": []
+        };
+
+        async function readBRSFile(file) {
+            const buf = new Uint8Array(await file.arrayBuffer());
+            return window.BRS.read(buf, { bricks: true, preview: false });
+        }
+        function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+        btnChooseA.onclick = () => fileAInput.click();
+        btnChooseB.onclick = () => fileBInput.click();
+        dropA.addEventListener('click', () => fileAInput.click());
+        dropB.addEventListener('click', () => fileBInput.click());
+
+        [fileAInput, fileBInput].forEach(inp => {
+            inp.addEventListener('dragover', e => e.preventDefault());
+            inp.addEventListener('drop', e => e.preventDefault());
+            inp.addEventListener('change', async (e) => {
+                const f = e.target.files[0]; if (!f) return;
+                if (inp === fileAInput) await handleLoadA(f); else await handleLoadB(f);
+            });
+        });
+
+        [dropA, dropB].forEach(d => {
+            d.addEventListener('dragover', ev => { ev.preventDefault(); d.style.borderColor = 'rgba(125,211,252,0.28)'; });
+            d.addEventListener('dragleave', () => { d.style.borderColor = 'rgba(255,255,255,0.08)'; });
+            d.addEventListener('drop', ev => {
+                ev.preventDefault(); d.style.borderColor = 'rgba(255,255,255,0.08)';
+                const f = ev.dataTransfer.files[0]; if (!f) return;
+                if (d === dropA) { fileAInput.files = ev.dataTransfer.files; fileAInput.dispatchEvent(new Event('change')); }
+                else { fileBInput.files = ev.dataTransfer.files; fileBInput.dispatchEvent(new Event('change')); }
+            });
+        });
+
+        async function handleLoadA(file) {
+            nameA.textContent = file.name; metaA.textContent = 'Loading…';
+            log(`Loading Source A: ${file.name}`);
+            try {
+                saveA = await readBRSFile(file);
+                metaA.textContent = `${saveA.bricks?.length || 0} bricks • ${Object.keys(saveA.components || {}).length} component types`;
+                log(`Source A loaded — ${saveA.bricks?.length || 0} bricks, ${Object.keys(saveA.components || {}).length} component types`);
+            } catch (err) {
+                saveA = null; metaA.textContent = 'Error'; log('Error reading A: ' + err.message);
+            }
+            updateUI();
+        }
+
+        async function handleLoadB(file) {
+            nameB.textContent = file.name; metaB.textContent = 'Loading…';
+            log(`Loading Target B: ${file.name}`);
+            try {
+                saveB = await readBRSFile(file);
+                metaB.textContent = `${saveB.bricks?.length || 0} bricks • ${Object.keys(saveB.components || {}).length} component defs`;
+                log(`Target B loaded — ${saveB.bricks?.length || 0} bricks, ${Object.keys(saveB.components || {}).length} component defs`);
+                populateSelectForB(saveB);
+            } catch (err) {
+                saveB = null; metaB.textContent = 'Error'; log('Error reading B: ' + err.message);
+            }
+            updateUI();
+        }
+
+        function pickCandidates(save) {
+            const assets = save.brick_assets || [];
+            const out = [];
+            (save.bricks || []).forEach((b, i) => out.push({ index: i, name: assets[b.asset_name_index] || ('#' + b.asset_name_index) }));
+            return out;
+        }
+        function findMicro(save) {
+            const idx = (save.brick_assets || []).indexOf('PB_DefaultMicroBrick');
+            if (idx === -1) return -1;
+            return (save.bricks || []).findIndex(b => b.asset_name_index === idx);
+        }
+        function populateSelectForB(save) {
+            targetSelect.innerHTML = '';
+            const cand = pickCandidates(save);
+            if (!cand.length) { targetSelect.disabled = true; targetSelect.appendChild(new Option('— none —', '-1')); return; }
+            cand.forEach(c => targetSelect.appendChild(new Option(`#${c.index} — ${c.name}`, String(c.index))));
+            const micro = findMicro(save);
+            targetSelect.value = String(micro !== -1 ? micro : 0);
+            targetIndex = Number(targetSelect.value);
+            targetSelect.disabled = false;
+            targetSelect.onchange = () => { targetIndex = Number(targetSelect.value); };
+        }
+
+        function collectSourceComponents(save) {
+            const defs = save.components || {};
+            const picked = {};
+            (save.bricks || []).forEach((brick, bi) => {
+                for (const [name, values] of Object.entries(brick.components || {})) {
+                    if (!picked[name]) picked[name] = { values: deepClone(values), fromBrick: bi };
+                }
+            });
+            return { defs, picked };
+        }
+        function ensureDef(targetDefs, name, srcDef, versionFallback) {
+            if (!targetDefs[name]) {
+                targetDefs[name] = {
+                    version: (srcDef && srcDef.version) || versionFallback || 1,
+                    brick_indices: [],
+                    properties: deepClone((srcDef && srcDef.properties) || {})
+                };
+            } else if (srcDef && srcDef.properties) {
+                for (const [p, spec] of Object.entries(srcDef.properties)) {
+                    if (!(p in targetDefs[name].properties)) targetDefs[name].properties[p] = deepClone(spec);
+                }
+            }
+        }
+
+        function mergeIntoTarget(A, B, idxTarget) {
+            const t = deepClone(B);
+            t.components = t.components || {};
+            t.bricks = t.bricks || [];
+            if (!t.bricks[idxTarget]) throw new Error('Invalid target brick index.');
+            t.bricks[idxTarget].components = t.bricks[idxTarget].components || {};
+
+            const { defs, picked } = collectSourceComponents(A);
+            const added = [];
+            for (const [name, meta] of Object.entries(picked)) {
+                t.bricks[idxTarget].components[name] = deepClone(meta.values);
+                ensureDef(t.components, name, defs[name], t.version || 1);
+                const arr = t.components[name].brick_indices || (t.components[name].brick_indices = []);
+                if (!arr.includes(idxTarget)) arr.push(idxTarget);
+                added.push(`${name} (from brick #${meta.fromBrick})`);
+            }
+
+            t.wires = deepClone(B.wires || []);
+
+            return { save: t, report: added };
+        }
+
+        $('mergeBtn').onclick = () => {
+            try {
+                if (!saveA || !saveB) { log('Source A or Target B missing.'); return; }
+                const idx = Number(targetSelect.value) || 0;
+                const res = mergeIntoTarget(saveA, saveB, idx);
+                merged = res.save;
+                downloadBtn.disabled = false;
+                log('Merge complete. Components copied:');
+                res.report.forEach(r => log('  • ' + r));
+            } catch (err) {
+                log('Merge failed: ' + err.message);
+            }
+        };
+
+        $('downloadBtn').onclick = () => {
+            try {
+                if (!merged) { log('Nothing to download.'); return; }
+                const out = window.BRS.write(merged);
+                const blob = new Blob([out], { type: 'application/octet-stream' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'merged_' + Date.now() + '.brs';
+                document.body.appendChild(a); a.click();
+                setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 0);
+                log('Merged file downloaded.');
+            } catch (err) {
+                log('Download failed: ' + err.message);
+            }
+        };
+
+        $('createMicroBtn').onclick = () => {
+            saveB = deepClone(AUTO_CREATE_TEMPLATE);
+
+            nameB.textContent = 'Default microbrick (template)';
+            metaB.textContent = `${saveB.bricks.length} brick • ${Object.keys(saveB.components || {}).length} component defs`;
+            populateSelectForB(saveB);
+
+            merged = null; downloadBtn.disabled = true;
+            log('Default microbrick applied to Target B.');
+            updateUI();
+        };
+
+        function updateUI() {
+            mergeBtn.disabled = !(saveA && saveB);
+            downloadBtn.disabled = !merged;
+        }
+
+        log('Ready — load Source A and Target B, or click “Create default microbrick → B”.');
+    </script>
+</body>
+
+</html>
